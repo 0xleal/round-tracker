@@ -24,7 +24,7 @@ export default function Controls({
   const hasActiveSession = phase !== "IDLE" || isPaused;
 
   return (
-    <div className="flex gap-3 justify-center pb-10 px-4">
+    <div className="flex gap-3 justify-center px-4 pb-8 mb-[env(safe-area-inset-bottom)]">
       {!isRunning ? (
         <button
           onClick={onStart}

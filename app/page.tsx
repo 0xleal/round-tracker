@@ -42,7 +42,6 @@ export default function Home() {
   const [isRunning, setIsRunning] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const hasStartedRef = useRef(false);
 
   useEffect(() => {
@@ -107,29 +106,12 @@ export default function Home() {
     saveSettings({ workoutTime: newWorkout, restTime: newRest });
   }, [phase]);
 
+  // Timer tick - only decrements timeLeft
   useEffect(() => {
-    if (!isRunning) {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-      }
-      return;
-    }
+    if (!isRunning) return;
 
-    intervalRef.current = setInterval(() => {
+    const interval = setInterval(() => {
       setTimeLeft((prev) => {
-        if (prev <= 1) {
-          if (phase === "WORK") {
-            playBeep(440, 0.2, 2);
-            setPhase("REST");
-            return restTime;
-          } else {
-            playBeep(880, 0.3, 1);
-            setPhase("WORK");
-            setRound((r) => r + 1);
-            return workoutTime;
-          }
-        }
         // Countdown beeps at 3, 2, 1
         if (prev === 4 || prev === 3 || prev === 2) {
           playBeep(880, 0.1, 1);
@@ -138,12 +120,26 @@ export default function Home() {
       });
     }, 1000);
 
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
-    };
-  }, [isRunning, phase, workoutTime, restTime]);
+    return () => clearInterval(interval);
+  }, [isRunning]);
+
+  // Handle phase transitions when timeLeft reaches 0
+  useEffect(() => {
+    if (!isRunning || timeLeft > 0) return;
+
+    if (phase === "WORK") {
+      // WORK finished -> REST
+      playBeep(440, 0.2, 2);
+      setPhase("REST");
+      setTimeLeft(restTime);
+    } else if (phase === "REST") {
+      // REST finished -> next round WORK
+      playBeep(880, 0.3, 1);
+      setPhase("WORK");
+      setTimeLeft(workoutTime);
+      setRound((r) => r + 1);
+    }
+  }, [timeLeft, isRunning, phase, restTime, workoutTime]);
 
   const totalTime = phase === "WORK" ? workoutTime : phase === "REST" ? restTime : workoutTime;
 
