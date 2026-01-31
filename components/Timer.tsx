@@ -35,9 +35,12 @@ export default function Timer({ timeLeft, phase, totalTime }: TimerProps) {
   const progress = phase === "IDLE" ? 0 : ((totalTime - timeLeft) / totalTime) * 100;
 
   // SVG circle calculations
-  const size = 320;
+  const glowPadding = 24;
+  const circleSize = 320;
+  const size = circleSize + glowPadding * 2;
   const strokeWidth = 6;
-  const radius = (size - strokeWidth) / 2;
+  const radius = (circleSize - strokeWidth) / 2;
+  const center = size / 2;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
@@ -53,8 +56,8 @@ export default function Timer({ timeLeft, phase, totalTime }: TimerProps) {
         >
           {/* Background ring */}
           <circle
-            cx={size / 2}
-            cy={size / 2}
+            cx={center}
+            cy={center}
             r={radius}
             fill="none"
             stroke="var(--ring-bg)"
@@ -62,8 +65,8 @@ export default function Timer({ timeLeft, phase, totalTime }: TimerProps) {
           />
           {/* Progress ring */}
           <circle
-            cx={size / 2}
-            cy={size / 2}
+            cx={center}
+            cy={center}
             r={radius}
             fill="none"
             stroke={config.color}

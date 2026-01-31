@@ -66,7 +66,7 @@ export default function HistoryPage() {
         </h1>
         <Link
           href="/"
-          className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] uppercase transition-colors"
+          className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] uppercase transition-colors hover:text-[var(--text-secondary)]"
           style={{ color: "var(--text-muted)" }}
         >
           <svg

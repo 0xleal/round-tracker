@@ -28,7 +28,7 @@ export default function Controls({
       {!isRunning ? (
         <button
           onClick={onStart}
-          className="btn px-10 py-3.5 rounded-full text-base"
+          className="btn px-10 py-3.5 rounded-full text-base hover:brightness-110"
           style={{
             background: "var(--accent-work)",
             color: "var(--bg-primary)",
@@ -39,7 +39,7 @@ export default function Controls({
       ) : (
         <button
           onClick={onPause}
-          className="btn px-10 py-3.5 rounded-full text-base"
+          className="btn px-10 py-3.5 rounded-full text-base hover:brightness-110"
           style={{
             background: "var(--accent-rest)",
             color: "var(--bg-primary)",
@@ -51,7 +51,7 @@ export default function Controls({
       {hasActiveSession && (
         <button
           onClick={onStop}
-          className="btn px-8 py-3.5 rounded-full text-base border"
+          className="btn px-8 py-3.5 rounded-full text-base border hover:bg-[var(--bg-secondary)] hover:border-[var(--text-secondary)]"
           style={{
             background: "transparent",
             borderColor: "var(--text-muted)",
@@ -63,7 +63,7 @@ export default function Controls({
       )}
       <button
         onClick={onReset}
-        className="btn w-12 h-12 rounded-full flex items-center justify-center"
+        className="btn w-12 h-12 rounded-full flex items-center justify-center hover:bg-[var(--bg-tertiary)] hover:text-[var(--text-secondary)]"
         style={{
           background: "var(--bg-secondary)",
           color: "var(--text-muted)",

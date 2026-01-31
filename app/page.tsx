@@ -124,14 +124,15 @@ export default function Home() {
             setPhase("REST");
             return restTime;
           } else {
-            playBeep(880, 0.15, 3);
+            playBeep(880, 0.3, 1);
             setPhase("WORK");
             setRound((r) => r + 1);
             return workoutTime;
           }
         }
-        if (prev === 4) {
-          playBeep(660, 0.1, 1);
+        // Countdown beeps at 3, 2, 1
+        if (prev === 4 || prev === 3 || prev === 2) {
+          playBeep(880, 0.1, 1);
         }
         return prev - 1;
       });
@@ -160,14 +161,14 @@ export default function Home() {
         <div className="flex gap-4 items-center">
           <Link
             href="/history"
-            className="text-xs font-medium tracking-[0.15em] uppercase transition-colors"
+            className="text-xs font-medium tracking-[0.15em] uppercase transition-colors hover:text-[var(--text-secondary)]"
             style={{ color: "var(--text-muted)" }}
           >
             History
           </Link>
           <button
             onClick={() => setSettingsOpen(true)}
-            className="w-10 h-10 rounded-full flex items-center justify-center transition-colors"
+            className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-[var(--bg-tertiary)]"
             style={{ background: "var(--bg-secondary)" }}
             aria-label="Settings"
           >
@@ -180,6 +181,7 @@ export default function Home() {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
+              className="transition-colors group-hover:text-[var(--text-secondary)]"
               style={{ color: "var(--text-muted)" }}
             >
               <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />

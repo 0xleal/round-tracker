@@ -158,7 +158,7 @@ export default function SettingsModal({
         <div className="flex gap-3 mt-8">
           <button
             onClick={onClose}
-            className="btn flex-1 px-4 py-3 rounded-full text-sm"
+            className="btn flex-1 px-4 py-3 rounded-full text-sm hover:bg-[var(--bg-secondary)]"
             style={{
               background: "var(--bg-tertiary)",
               color: "var(--text-secondary)",
@@ -168,7 +168,7 @@ export default function SettingsModal({
           </button>
           <button
             onClick={handleSave}
-            className="btn flex-1 px-4 py-3 rounded-full text-sm"
+            className="btn flex-1 px-4 py-3 rounded-full text-sm hover:brightness-110"
             style={{
               background: "var(--accent-work)",
               color: "var(--bg-primary)",
